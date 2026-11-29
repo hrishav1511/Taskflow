@@ -1,0 +1,66 @@
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" routerLink="/dashboard" aria-label="TaskFlow home">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span>TaskFlow</span>
+        </a>
+
+        <div class="topbar-search">
+            <span aria-hidden="true">⌕</span>
+            <span>Search anything...</span>
+            <kbd>Ctrl K</kbd>
+        </div>
+
+        <div class="topbar-actions">
+            <button class="icon-button" type="button" aria-label="Notifications" title="Notifications">♧</button>
+            <button class="profile-button" type="button" aria-label="Account">U</button>
+            <button class="logout-button" type="button" (click)="logout()">Log out</button>
+        </div>
+    </header>
+
+    <aside class="sidenav">
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+                ariaCurrentWhenActive="page">
+                <span aria-hidden="true">◫</span>
+                Dashboard
+            </a>
+
+            <a routerLink="/projects" routerLinkActive="active">
+                <span aria-hidden="true">▦</span>
+                Projects
+            </a>
+
+            <a routerLink="/my-tasks" routerLinkActive="active">
+                <span aria-hidden="true">☑</span>
+                My tasks
+            </a>
+        </nav>
+
+        <p class="nav-label nav-label-spaced">WORKSPACE SETTINGS</p>
+
+        <nav class="secondary-nav" aria-label="Workspace settings">
+            <a routerLink="/settings" routerLinkActive="active">
+                <span aria-hidden="true">⚙</span>
+                Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="workspace-card">
+                <span class="workspace-avatar">T</span>
+                <div>
+                    <strong>TaskFlow Workspace</strong>
+                    <span>Free plan</span>
+                </div>
+                <span aria-hidden="true">⌄</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <router-outlet />
+    </main>
+</div>

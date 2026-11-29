@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthService } from '../../../core/auth/auth.service';
 import { Store } from '@ngrx/store';
-import { loginFailed, loginStarted, loginSucceeded } from '../../../core/auth/auth.actions';
+import { loginStarted  } from '../../../core/auth/auth.actions';
+import { selectAuthError, selectAuthLoading } from '../../../core/auth/auth.selectors';
 
 @Component({
   selector: 'app-login',
@@ -13,10 +13,12 @@ import { loginFailed, loginStarted, loginSucceeded } from '../../../core/auth/au
 export class Login {
 
   private readonly fb = inject(FormBuilder)
-  private readonly authService = inject(AuthService)
   private readonly store = inject(Store)
 
   readonly submitting = signal(false)
+
+  loading = this.store.selectSignal(selectAuthLoading)
+  error = this.store.selectSignal(selectAuthError)
 
   readonly loginForm = this.fb.nonNullable.group({
     email:['',[Validators.required,Validators.email,Validators.maxLength(255)]],
@@ -24,7 +26,7 @@ export class Login {
   })
 
   onSubmit(): void {
-  if (this.loginForm.invalid && this.submitting()) {
+  if (this.loginForm.invalid || this.loading()) {
     this.loginForm.markAllAsTouched();
     return;
   }
@@ -32,24 +34,6 @@ export class Login {
   this.submitting.set(true)
   this.store.dispatch(loginStarted(this.loginForm.getRawValue()));
 
-
-  this.authService.login(this.loginForm.getRawValue()).subscribe({
-    next:(response:any)=>{
-      this.store.dispatch(loginSucceeded({
-        user:{
-          id:response.id,
-          fullName:response.fullName,
-          email:response.email
-        },
-        accessToken:response.accessToken
-      }))
-    },
-    error:(error:Error)=>{
-      this.store.dispatch(loginFailed({
-        error: error.message ?? 'Login failed please try again after some time'
-      }))
-    }
-  })
 
 
 

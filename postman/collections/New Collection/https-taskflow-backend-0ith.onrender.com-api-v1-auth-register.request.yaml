@@ -1,0 +1,17 @@
+$kind: http-request
+name: https://taskflow-backend-0ith.onrender.com/api/v1/auth/register
+description: ""
+url: https://taskflow-backend-0ith.onrender.com/api/v1/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"fullName\": \"TaskFlow Tester\",\r
+
+    \    \"email\": \"taskflow.test@example.com\",\r
+
+    \    \"password\": \"TaskFlow@2026\"\r
+
+    }"
+order: 2000

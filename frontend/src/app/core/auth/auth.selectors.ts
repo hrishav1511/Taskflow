@@ -23,3 +23,8 @@ export const selectIsAuthenticated = createSelector(
   selectAuthState,
   (state) => Boolean(state.accessToken)
 );
+
+export const selectAuthToken = createSelector(
+  selectAuthState,
+  (state) => state.accessToken
+);

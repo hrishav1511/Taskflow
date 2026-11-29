@@ -1,0 +1,161 @@
+<main class="dashboard">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">WORKSPACE</p>
+      <h1>Dashboard</h1>
+      @if (user(); as profile) {
+        <p class="welcome">Welcome back, {{ profile.fullName }}.</p>
+      } @else if (error()) {
+        <p class="welcome error" role="alert">{{ error() }}</p>
+      } @else {
+        <p class="welcome">Loading your workspace…</p>
+      }
+    </div>
+
+    <button class="primary-button" type="button">+ New project</button>
+  </header>
+
+  <section class="kpi-grid" aria-label="Workspace summary">
+    <article class="kpi-card">
+      <p>Active projects</p>
+      <strong>8</strong>
+      <span class="trend positive">↑ 12% this month</span>
+    </article>
+    <article class="kpi-card">
+      <p>Open tasks</p>
+      <strong>24</strong>
+      <span class="trend positive">↑ 6 this week</span>
+    </article>
+    <article class="kpi-card">
+      <p>Completed tasks</p>
+      <strong>86</strong>
+      <span class="trend positive">↑ 18% this month</span>
+    </article>
+    <article class="kpi-card">
+      <p>Overdue tasks</p>
+      <strong>3</strong>
+      <span class="trend warning">Needs attention</span>
+    </article>
+  </section>
+
+  <section class="dashboard-grid">
+    <div class="dashboard-main-column">
+      <article class="widget-card project-overview">
+        <header class="widget-header">
+          <div>
+            <h2>Project overview</h2>
+            <p>Progress across your active projects</p>
+          </div>
+          <button class="text-button" type="button">View all</button>
+        </header>
+
+        <div class="project-placeholder">
+          <span class="project-dot violet"></span>
+          <div class="project-details">
+            <strong>Website redesign</strong>
+            <span>Design · 8 tasks</span>
+          </div>
+          <span class="project-status">In progress</span>
+          <div class="progress-track"><span style="width: 68%"></span></div>
+          <span class="progress-value">68%</span>
+        </div>
+
+        <div class="project-placeholder">
+          <span class="project-dot blue"></span>
+          <div class="project-details">
+            <strong>Mobile app</strong>
+            <span>Product · 12 tasks</span>
+          </div>
+          <span class="project-status">Planning</span>
+          <div class="progress-track"><span style="width: 32%"></span></div>
+          <span class="progress-value">32%</span>
+        </div>
+
+        <div class="project-placeholder">
+          <span class="project-dot green"></span>
+          <div class="project-details">
+            <strong>Customer onboarding</strong>
+            <span>Operations · 6 tasks</span>
+          </div>
+          <span class="project-status">In progress</span>
+          <div class="progress-track"><span style="width: 84%"></span></div>
+          <span class="progress-value">84%</span>
+        </div>
+      </article>
+
+      <article class="widget-card">
+        <header class="widget-header">
+          <div>
+            <h2>Recent tasks</h2>
+            <p>Latest updates from your workspace</p>
+          </div>
+          <button class="text-button" type="button">View all</button>
+        </header>
+
+        <div class="task-row">
+          <span class="task-check"></span>
+          <div class="task-details">
+            <strong>Review homepage designs</strong>
+            <span>Website redesign</span>
+          </div>
+          <span class="task-tag in-progress">In progress</span>
+        </div>
+
+        <div class="task-row">
+          <span class="task-check"></span>
+          <div class="task-details">
+            <strong>Prepare sprint backlog</strong>
+            <span>Mobile app</span>
+          </div>
+          <span class="task-tag todo">To do</span>
+        </div>
+
+        <div class="task-row">
+          <span class="task-check completed"></span>
+          <div class="task-details">
+            <strong>Update onboarding copy</strong>
+            <span>Customer onboarding</span>
+          </div>
+          <span class="task-tag done">Done</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="dashboard-side-column">
+      <article class="widget-card activity-widget">
+        <header class="widget-header">
+          <div>
+            <h2>Weekly activity</h2>
+            <p>Tasks completed this week</p>
+          </div>
+        </header>
+
+        <div class="activity-bars" aria-label="Sample weekly activity chart">
+          <div class="activity-day"><span style="height: 42%"></span><small>Mon</small></div>
+          <div class="activity-day"><span style="height: 65%"></span><small>Tue</small></div>
+          <div class="activity-day"><span style="height: 84%"></span><small>Wed</small></div>
+          <div class="activity-day"><span style="height: 52%"></span><small>Thu</small></div>
+          <div class="activity-day"><span style="height: 72%"></span><small>Fri</small></div>
+          <div class="activity-day"><span style="height: 30%"></span><small>Sat</small></div>
+          <div class="activity-day"><span style="height: 18%"></span><small>Sun</small></div>
+        </div>
+      </article>
+
+      <article class="widget-card completion-widget">
+        <header class="widget-header">
+          <div>
+            <h2>Task completion</h2>
+            <p>Overall workspace progress</p>
+          </div>
+        </header>
+
+        <div class="completion-ring">
+          <div>
+            <strong>72%</strong>
+            <span>Tasks completed</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>

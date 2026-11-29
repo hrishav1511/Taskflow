@@ -1,0 +1,10 @@
+$kind: http-request
+name: https://taskflow-backend-0ith.onrender.com/api/v1/auth/me
+description: ""
+url: https://taskflow-backend-0ith.onrender.com/api/v1/auth/me
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0u8i}}"
+order: 3000

@@ -6,7 +6,7 @@ export interface AuthUser {
   email: string;
 }
 
-export const loginStarted  = createAction(
+export const loginStarted = createAction(
   '[Auth] Login Started',
   props<{ email: string; password: string }>()
 );
@@ -22,3 +22,17 @@ export const loginFailed = createAction(
 );
 
 export const logoutRequested = createAction('[Auth] Logout Requested');
+
+export const profileLoadRequested = createAction(
+  '[Auth] Profile Load Requested'
+);
+
+export const profileLoaded = createAction(
+  '[Auth] Profile Loaded',
+  props<{ user: AuthUser }>()
+);
+
+export const profileLoadFailed = createAction(
+  '[Auth] Profile Load Failed',
+  props<{ error: string }>()
+);

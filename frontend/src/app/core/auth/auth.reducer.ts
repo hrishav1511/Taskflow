@@ -5,6 +5,9 @@ import {
     loginSucceeded,
     logoutRequested,
     AuthUser,
+    profileLoadFailed,
+    profileLoaded,
+    profileLoadRequested,
 } from './auth.actions';
 
 export interface AuthState {
@@ -12,6 +15,8 @@ export interface AuthState {
     accessToken: string | null;
     loading: boolean;
     error: string | null;
+    profileLoading: boolean;
+
 }
 
 export const initialAuthState: AuthState = {
@@ -19,6 +24,7 @@ export const initialAuthState: AuthState = {
     accessToken: null,
     loading: false,
     error: null,
+    profileLoading: false,
 };
 
 export const authReducer = createReducer(
@@ -35,6 +41,7 @@ export const authReducer = createReducer(
         accessToken,
         loading: false,
         error: null,
+        profileLoading: false,
     })),
 
     on(loginFailed, (state, { error }) => ({
@@ -43,5 +50,24 @@ export const authReducer = createReducer(
         error,
     })),
 
-    on(logoutRequested, () => initialAuthState)
+    on(logoutRequested, () => initialAuthState),
+
+    on(profileLoadRequested, state => ({
+        ...state,
+        profileLoading: true,
+        error: null,
+    })),
+
+    on(profileLoaded, (state, { user }) => ({
+        ...state,
+        user,
+        profileLoading: false,
+        error: null,
+    })),
+
+    on(profileLoadFailed, (state, { error }) => ({
+        ...state,
+        profileLoading: false,
+        error,
+    })),
 );

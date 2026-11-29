@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { AuthUser } from './auth.actions';
 
 export interface LoginRequest {
   email: string;
@@ -14,6 +15,14 @@ export interface LoginResponse {
   accessToken: string;
 }
 
+export interface UserProfileResponse {
+  id: string;
+  fullname: string;
+  email: string;
+}
+
+
+
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +35,10 @@ export class AuthService {
 
   login(credentials:LoginRequest):Observable<LoginResponse>{
     return this.http.post<LoginResponse>(this.apiUrl+'/login',credentials)
+  }
+
+  getCurrentUser():Observable<UserProfileResponse>{
+    return this.http.get<UserProfileResponse>(this.apiUrl+'/me')
   }
 
 }

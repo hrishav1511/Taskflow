@@ -1,0 +1,8 @@
+@if (loader.isVisible()) {
+  <div class="loader-backdrop" role="status" aria-live="polite" aria-atomic="true">
+    <div class="loader-card">
+      <span class="loader-spinner" aria-hidden="true"></span>
+      <span class="loader-message">{{ loader.message() }}</span>
+    </div>
+  </div>
+}

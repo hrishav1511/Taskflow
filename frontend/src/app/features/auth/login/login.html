@@ -12,7 +12,7 @@
       </header>
 
       <form [formGroup]="loginForm">
-        <div class="field">
+        <div class="field tf-field">
           <label for="email">Email</label>
           <input
             id="email"
@@ -22,7 +22,7 @@
           />
 
           @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
-            <p class="field-error">
+            <p class="field-error tf-field-error">
               @if (loginForm.controls.email.hasError('required')) {
                 Enter your email address.
               } @else if (loginForm.controls.email.hasError('email')) {
@@ -34,7 +34,7 @@
           }
         </div>
 
-        <div class="field">
+        <div class="field tf-field">
           <label for="password">Password</label>
           <input
             id="password"
@@ -44,7 +44,7 @@
           />
 
           @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
-            <p class="field-error">
+            <p class="field-error tf-field-error">
               @if (loginForm.controls.password.hasError('required')) {
                 Enter your password.
               } @else {
@@ -56,7 +56,7 @@
         @if(error()){
         <p class="error-message">{{error()}}</p>
         }
-        <button class="submit-button" (click)="onSubmit()" type="submit">{{ this.loading() ? 'Signing in ...'  :  'Log in'}}</button>
+        <button class="submit-button tf-button tf-button-primary" (click)="onSubmit()" type="submit">{{ this.loading() ? 'Signing in ...'  :  'Log in'}}</button>
       </form>
 
       <p class="signup-prompt">

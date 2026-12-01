@@ -6,11 +6,11 @@ import { selectAuthToken } from './auth.selectors';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const store = inject(Store);
-  const apiOrigin = 'https://taskflow-backend-0ith.onrender.com';
+  // const apiOrigin = 'https://taskflow-backend-0ith.onrender.com';
 
-  if (!req.url.startsWith(apiOrigin)) {
-    return next(req);
-  }
+  // if (!req.url.startsWith(apiOrigin)) {
+  //   return next(req);
+  // }
   return store.select(selectAuthToken).pipe(
     take(1),
     switchMap(token => {

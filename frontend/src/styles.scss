@@ -1,20 +1,432 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+:root {
+  color-scheme: light;
+  --tf-ink: #1c2434;
+  --tf-ink-soft: #344054;
+  --tf-muted: #697586;
+  --tf-subtle: #929cad;
+  --tf-line: #e6eaf1;
+  --tf-line-soft: #f0f2f6;
+  --tf-surface: #fff;
+  --tf-canvas: #f6f7fb;
+  --tf-accent: #5b5bd6;
+  --tf-accent-strong: #4848bf;
+  --tf-accent-soft: #f0efff;
+  --tf-success: #16835d;
+  --tf-success-soft: #e7f6ef;
+  --tf-warning: #a85b12;
+  --tf-warning-soft: #fff3e5;
+  --tf-danger: #c23e49;
+  --tf-radius-card: 16px;
+  --tf-radius-control: 10px;
+  --tf-shadow-card: 0 8px 26px rgb(22 34 58 / 4%);
+  --tf-shadow-pop: 0 18px 48px rgb(22 34 58 / 12%);
+}
+
 html,
 body {
   width: 100%;
   min-height: 100%;
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,"Segoe UI", sans-serif;
+}
+
+body {
+  color-scheme: light;
+  background: var(--tf-canvas);
+  color: var(--tf-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 button,
 input,
 select,
 textarea {
-  font-family: inherit;
+  font: inherit;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  color: #33339a;
+  background: #e5e3ff;
+}
+
+/* Shared page and type patterns */
+.tf-page {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.tf-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 26px;
+}
+
+.tf-page-header h1 {
+  margin: 0;
+  color: var(--tf-ink);
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.tf-eyebrow {
+  margin: 0 0 8px;
+  color: var(--tf-subtle);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+}
+
+.tf-description {
+  margin: 9px 0 0;
+  color: var(--tf-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Shared surfaces */
+.tf-card {
+  min-width: 0;
+  border: 1px solid var(--tf-line);
+  border-radius: var(--tf-radius-card);
+  background: var(--tf-surface);
+  box-shadow: var(--tf-shadow-card);
+}
+
+.tf-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tf-section-header h2 {
+  margin: 0;
+  color: var(--tf-ink);
+  font-size: 14px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.tf-section-header p {
+  margin: 5px 0 0;
+  color: var(--tf-subtle);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Shared buttons */
+.tf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--tf-radius-control);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.tf-button-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #6665e6, var(--tf-accent));
+  box-shadow: 0 5px 12px rgb(91 91 214 / 20%);
+}
+
+.tf-button-primary:hover:not(:disabled) {
+  background: var(--tf-accent-strong);
+  box-shadow: 0 7px 16px rgb(72 72 191 / 24%);
+  transform: translateY(-1px);
+}
+
+.tf-button-secondary {
+  border-color: var(--tf-line);
+  background: var(--tf-surface);
+  color: var(--tf-ink-soft);
+}
+
+.tf-button-secondary:hover:not(:disabled) {
+  border-color: #cfd5e1;
+  background: #fafbfe;
+}
+
+.tf-button-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.tf-button:focus-visible,
+.tf-icon-button:focus-visible,
+.tf-link-button:focus-visible,
+.tf-focusable:focus-visible {
+  outline: 3px solid rgb(91 91 214 / 22%);
+  outline-offset: 2px;
+}
+
+.tf-button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.tf-icon-button {
+  display: grid;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--tf-line);
+  border-radius: 10px;
+  background: var(--tf-surface);
+  color: var(--tf-muted);
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.tf-icon-button:hover {
+  border-color: #d7dbea;
+  background: #f8f9fc;
+  color: var(--tf-ink);
+}
+
+.tf-link-button {
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tf-accent);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.tf-link-button:hover {
+  background: var(--tf-accent-soft);
+}
+
+/* Shared status and empty states */
+.tf-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f1f3f7;
+  color: #667085;
+  font-size: 10px;
+  font-weight: 680;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tf-badge-success {
+  background: var(--tf-success-soft);
+  color: var(--tf-success);
+}
+
+.tf-badge-accent {
+  background: var(--tf-accent-soft);
+  color: var(--tf-accent-strong);
+}
+
+.tf-badge-warning {
+  background: var(--tf-warning-soft);
+  color: var(--tf-warning);
+}
+
+.tf-state {
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  border: 1px dashed #d8deea;
+  border-radius: var(--tf-radius-card);
+  background: rgb(255 255 255 / 78%);
+  text-align: center;
+}
+
+.tf-state p {
+  margin: 0;
+  color: var(--tf-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Shared form fields */
+.tf-field {
+  display: grid;
+  gap: 8px;
+}
+
+.tf-field label {
+  color: var(--tf-ink-soft);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.tf-field label .tf-required {
+  color: var(--tf-danger);
+}
+
+.tf-field label .tf-optional {
+  margin-left: 5px;
+  color: var(--tf-subtle);
+  font-size: 11px;
+  font-weight: 450;
+}
+
+.tf-field input,
+.tf-field textarea,
+.tf-field select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 12px 13px;
+  border: 1px solid #dfe4ed;
+  border-radius: var(--tf-radius-control);
+  outline: 0;
+  background: #fff;
+  color: var(--tf-ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.tf-field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.tf-field input::placeholder,
+.tf-field textarea::placeholder {
+  color: #a0a9b8;
+}
+
+.tf-field input:hover,
+.tf-field textarea:hover,
+.tf-field select:hover {
+  border-color: #c7cedb;
+}
+
+.tf-field input:focus,
+.tf-field textarea:focus,
+.tf-field select:focus {
+  border-color: #7776e6;
+  box-shadow: 0 0 0 3px rgb(91 91 214 / 13%);
+}
+
+.tf-field input.ng-invalid.ng-touched,
+.tf-field textarea.ng-invalid.ng-touched {
+  border-color: var(--tf-danger);
+}
+
+.tf-field-error {
+  margin: 0;
+  color: var(--tf-danger);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.tf-field-hint {
+  color: var(--tf-subtle);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Angular Material dialog surface */
+.taskflow-dialog .mat-mdc-dialog-surface {
+  padding: 24px;
+  border: 1px solid var(--tf-line);
+  border-radius: 18px !important;
+  background: #fff;
+  color: var(--tf-ink);
+  box-shadow: var(--tf-shadow-pop);
+}
+
+.taskflow-dialog .mat-mdc-dialog-title {
+  margin: 0 0 8px;
+  color: var(--tf-ink);
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+
+.taskflow-dialog .mat-mdc-dialog-content {
+  color: var(--tf-muted);
+  font-size: 13px;
+}
+
+.taskflow-dialog .mat-mdc-dialog-actions {
+  gap: 10px;
+  padding-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .tf-page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .taskflow-dialog .mat-mdc-dialog-surface {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

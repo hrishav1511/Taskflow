@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AuthUser } from './auth.actions';
+import { environment } from '../../../environments/environment';
+import { API_ENDPOINTS } from '../API/ApiLists';
 
 export interface LoginRequest {
   email: string;
@@ -30,15 +31,13 @@ export interface UserProfileResponse {
 export class AuthService {
 
   private readonly http = inject(HttpClient)
-  private readonly apiUrl =
-    'https://taskflow-backend-0ith.onrender.com/api/v1/auth';
 
   login(credentials:LoginRequest):Observable<LoginResponse>{
-    return this.http.post<LoginResponse>(this.apiUrl+'/login',credentials)
+    return this.http.post<LoginResponse>(environment.ApiUrl+API_ENDPOINTS.auth.login,credentials)
   }
 
   getCurrentUser():Observable<UserProfileResponse>{
-    return this.http.get<UserProfileResponse>(this.apiUrl+'/me')
+    return this.http.get<UserProfileResponse>(environment.ApiUrl+API_ENDPOINTS.auth.profile)
   }
 
 }

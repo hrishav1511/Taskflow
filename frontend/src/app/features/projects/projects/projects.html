@@ -1,0 +1,75 @@
+<section class="projects-page tf-page">
+  <header class="page-header tf-page-header">
+    <div>
+      <p class="eyebrow tf-eyebrow">WORKSPACE</p>
+      <h1>Projects</h1>
+      <p class="page-description tf-description">
+        Organize your work and keep everything moving.
+      </p>
+    </div>
+
+    <button class="primary-button tf-button tf-button-primary" type="button" (click)="openCreateDialog()">
+      <span class="plus-icon" aria-hidden="true">+</span>
+      New project
+    </button>
+  </header>
+
+  <div class="projects-toolbar tf-section-header">
+    <div>
+      <h2>All projects</h2>
+      <p>{{ projects().length }} projects</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="state-panel tf-state">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <p>Loading projects…</p>
+    </div>
+  } @else if (error()) {
+    <div class="state-panel error-panel tf-state">
+      <p>{{ error() }}</p>
+      <button class="secondary-button tf-button tf-button-secondary" type="button" (click)="loadProjects()">
+        Try again
+      </button>
+    </div>
+  } @else if (projects().length === 0) {
+    <div class="state-panel empty-panel tf-state">
+      <div class="empty-icon" aria-hidden="true">▦</div>
+      <h3>No projects yet</h3>
+      <p>Create your first project to start organizing your work.</p>
+      <button class="primary-button tf-button tf-button-primary" type="button" (click)="openCreateDialog()">
+        Create a project
+      </button>
+    </div>
+  } @else {
+    <div class="projects-grid">
+      @for (project of projects(); track project.id) {
+        <article class="project-card tf-card">
+          <div class="card-top">
+            <div class="project-icon" aria-hidden="true">
+              {{ project.name.charAt(0).toUpperCase() }}
+            </div>
+
+            <span
+              class="status-pill tf-badge"
+              [class.status-active]="project.status === 'ACTIVE'"
+            >
+              {{ project.status || 'ACTIVE' }}
+            </span>
+          </div>
+
+          <div class="project-info">
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.description || 'No description added yet.' }}</p>
+          </div>
+
+          <div class="card-footer">
+            <span class="project-label">Project</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

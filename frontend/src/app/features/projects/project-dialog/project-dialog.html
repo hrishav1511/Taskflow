@@ -1,0 +1,71 @@
+<div class="project-dialog">
+  <header class="dialog-header">
+    <div>
+      <p class="dialog-eyebrow tf-eyebrow">PROJECT SETUP</p>
+      <h2 mat-dialog-title>Create a project</h2>
+      <p class="dialog-description">
+        Give your project a name and a little context.
+      </p>
+    </div>
+
+    <button
+      class="close-button tf-icon-button"
+      type="button"
+      aria-label="Close dialog"
+      (click)="dialogRef.close()"
+    >
+      ×
+    </button>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="dialog-content">
+      <div class="field tf-field">
+        <label for="project-name">Project name <span class="tf-required">*</span></label>
+        <input
+          id="project-name"
+          type="text"
+          formControlName="name"
+          placeholder="e.g. Website redesign"
+          maxlength="100"
+          autocomplete="off"
+        />
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <small class="field-error tf-field-error">Enter a project name.</small>
+        }
+      </div>
+
+      <div class="field tf-field">
+        <label for="project-description">
+          Description <span class="optional-label tf-optional">Optional</span>
+        </label>
+        <textarea
+          id="project-description"
+          formControlName="description"
+          placeholder="What is this project about?"
+          rows="4"
+          maxlength="500"
+        ></textarea>
+        <div class="field-hint tf-field-hint">A short description helps everyone understand the project.</div>
+      </div>
+    </div>
+
+    <footer class="dialog-actions">
+      <button
+        class="button button-secondary tf-button tf-button-secondary"
+        type="button"
+        (click)="dialogRef.close()"
+      >
+        Cancel
+      </button>
+
+      <button
+        class="button button-primary tf-button tf-button-primary"
+        type="submit"
+        [disabled]="form.invalid"
+      >
+        Create project
+      </button>
+    </footer>
+  </form>
+</div>

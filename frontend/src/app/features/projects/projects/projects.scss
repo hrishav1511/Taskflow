@@ -120,15 +120,35 @@
   font-weight: 600;
 }
 
-.card-arrow {
-  color: #8d96a7;
-  font-size: 17px;
-  transition: color 140ms ease, transform 140ms ease;
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
-.project-card:hover .card-arrow {
+.project-action-button {
+  width: 34px;
+  height: 34px;
+  border-color: #e8ebf2;
+  border-radius: 9px;
+  color: #788294;
+}
+
+.project-action-button .material-icons {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.project-action-button:hover {
+  border-color: #d7d6f5;
+  background: #f3f2ff;
   color: var(--tf-accent);
-  transform: translate(2px, -2px);
+}
+
+.project-action-delete:hover {
+  border-color: #f2c9ce;
+  background: #fff1f2;
+  color: #c23e49;
 }
 
 .error-panel p {

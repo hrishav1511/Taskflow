@@ -2,7 +2,7 @@
   <header class="dialog-header">
     <div>
       <p class="dialog-eyebrow tf-eyebrow">PROJECT SETUP</p>
-      <h2 mat-dialog-title>Create a project</h2>
+      <h2 mat-dialog-title>{{ data? 'Edit' : 'Create' }} a project</h2>
       <p class="dialog-description">
         Give your project a name and a little context.
       </p>
@@ -64,7 +64,7 @@
         type="submit"
         [disabled]="form.invalid"
       >
-        Create project
+        {{ data? 'Update' : 'Save' }} project
       </button>
     </footer>
   </form>

@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  color: var(--tf-ink);
+}
+
+.confirmation-dialog {
+  padding: 0;
+}
+
+.dialog-eyebrow {
+  margin-bottom: 8px;
+}
+
+.confirmation-dialog h2 {
+  margin: 0;
+  padding: 0;
+  color: var(--tf-ink);
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+
+.confirmation-message {
+  margin: 12px 0 0;
+  color: var(--tf-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 0;
+}
+
+.confirm-button {
+  border-color: var(--tf-danger);
+  background: var(--tf-danger);
+  color: #fff;
+}
+
+.confirm-button:hover {
+  border-color: #a92f3b;
+  background: #a92f3b;
+}
+
+@media (max-width: 480px) {
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .tf-button {
+    width: 100%;
+  }
+}

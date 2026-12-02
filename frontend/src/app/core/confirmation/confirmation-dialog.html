@@ -1,0 +1,24 @@
+<section class="confirmation-dialog">
+  <p class="dialog-eyebrow tf-eyebrow">CONFIRM ACTION</p>
+  <h2 id="confirmation-title" mat-dialog-title>Are you sure?</h2>
+  <p id="confirmation-message" class="confirmation-message" mat-dialog-content>
+    {{ data.message }}
+  </p>
+
+  <footer class="dialog-actions" mat-dialog-actions>
+    <button
+      class="tf-button tf-button-secondary"
+      type="button"
+      (click)="cancel()"
+    >
+      Cancel
+    </button>
+    <button
+      class="tf-button confirm-button"
+      type="button"
+      (click)="confirm()"
+    >
+      Confirm
+    </button>
+  </footer>
+</section>

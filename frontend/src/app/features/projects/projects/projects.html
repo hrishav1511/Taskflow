@@ -66,7 +66,27 @@
 
           <div class="card-footer">
             <span class="project-label">Project</span>
-            <span class="card-arrow" aria-hidden="true">↗</span>
+            <div class="project-actions"  aria-label="Project actions">
+              <button
+                class="project-action-button tf-icon-button"
+                type="button"
+                [attr.aria-label]="'Edit ' + project.name"
+                [title]="'Edit ' + project.name"
+
+                (click)="openCreateDialog(project)"
+              >
+                <span class="material-icons" aria-hidden="true">edit</span>
+              </button>
+              <button
+                class="project-action-button project-action-delete tf-icon-button"
+                type="button"
+                [attr.aria-label]="'Delete ' + project.name"
+                [title]="'Delete ' + project.name"
+                (click)="delete(project.id, project.name)"
+              >
+                <span class="material-icons" aria-hidden="true">delete</span>
+              </button>
+            </div>
           </div>
         </article>
       }

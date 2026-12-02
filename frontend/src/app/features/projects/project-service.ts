@@ -33,7 +33,12 @@ export class ProjectService {
     return this.http.post<Project>(environment.ApiUrl + API_ENDPOINTS.projects.create, project);
   }
 
-  updateProject(projectId: string, project: ProjectRequest): Observable<Project> {
+  updateProject(projectId: string | undefined, project: ProjectRequest): Observable<Project> {
+    if (!projectId) {
+      return new Observable((observer) => {
+        observer.error('Invalid project ID');
+      });
+    }
     return this.http.put<Project>(`${environment.ApiUrl + API_ENDPOINTS.projects.update}/${projectId}`, project);
   }
 
